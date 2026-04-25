@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Priyaa ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    overflow-x: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* Heading */
+h1 {
+    margin-top: 20px;
+    font-size: 38px;
+}
+
+/* Countdown */
+#countdown {
+    font-size: 22px;
+    margin: 15px;
+}
+
+/* Chat Box */
+.chat {
+    width: 90%;
+    max-width: 400px;
+    margin: auto;
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 20px;
+}
+
+.msg {
+    padding: 10px;
+    margin: 8px;
+    border-radius: 15px;
+    width: fit-content;
+    max-width: 80%;
+}
+
+.me {
+    background: #ff4d6d;
+    margin-left: auto;
+}
+
+.her {
+    background: #ffffff;
+    color: black;
+    margin-right: auto;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#surprise {
+    display: none;
+    margin-top: 15px;
+}
+
+/* Falling hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: red;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<h1>Happy Birthday Priyaa 🎂❤️</h1>
+<p>From your Kunnuu 💖</p>
+
+<!-- Countdown -->
+<div id="countdown">Loading countdown...</div>
+
+<!-- Chat Messages -->
+<div class="chat">
+    <div class="msg me">Hey Priyaa 😚</div>
+    <div class="msg her">Haan Kunnuu? 😊</div>
+    <div class="msg me">Aaj ek special din hai 🎂</div>
+    <div class="msg her">Konsa? 👀</div>
+    <div class="msg me">Meri cute baby ka birthday 💕</div>
+    <div class="msg her">Awww 🥺❤️</div>
+    <div class="msg me">I love you sooo muchhh 😘</div>
+</div>
+
+<button onclick="showSurprise()">Click for Surprise 🎁</button>
+
+<div id="surprise">
+    💌 Priyaa, tu meri life ka sabse beautiful part hai ❤️<br>
+    Tu hamesha mere saath rehna 💕<br><br>
+    Forever yours,<br>
+    ❤️ Kunnuu ❤️
+</div>
+
+<script>
+/* Countdown */
+var birthday = new Date("April 30, 2026 00:00:00").getTime();
+
+var x = setInterval(function() {
+    var now = new Date().getTime();
+    var distance = birthday - now;
+
+    var days = Math.floor(distance / (1000*60*60*24));
+    var hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+    var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+    var seconds = Math.floor((distance % (1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML =
+    "⏳ " + days + "d " + hours + "h " + minutes + "m " + seconds + "s left";
+
+    if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("countdown").innerHTML = "🎉 It's your day Priyaa!";
+    }
+}, 1000);
+
+/* Surprise */
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+/* Falling hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
